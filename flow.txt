@@ -1,0 +1,226 @@
+# Project Name
+
+Enterprise AI Operating System (AIOS)
+
+# Objective
+
+Build an API-first Enterprise AI Platform that allows users to upload documents, create a knowledge base, and interact with organizational knowledge using natural language.
+
+This project should focus on AI Engineering concepts such as RAG, Vector Databases, LLM Integration, Agentic Workflows, Semantic Search, and Enterprise Knowledge Retrieval.
+
+No frontend/UI is required.
+
+All functionality should be exposed through FastAPI endpoints and Swagger documentation.
+
+---
+
+# MVP Scope (Phase 1 Only)
+
+Build a production-style backend system with the following features:
+
+## Feature 1: Document Upload
+
+Endpoint:
+
+POST /upload-document
+
+Requirements:
+
+- Accept PDF files
+- Extract text from PDFs
+- Split text into chunks
+- Generate embeddings
+- Store embeddings in Qdrant
+- Store document metadata
+
+Metadata:
+
+- document_id
+- document_name
+- upload_timestamp
+
+---
+
+## Feature 2: RAG Chat System
+
+Endpoint:
+
+POST /chat
+
+Input:
+
+{
+    "question": "What is the leave policy?"
+}
+
+Process:
+
+- Convert question into embedding
+- Retrieve relevant chunks from Qdrant
+- Pass retrieved context to LLM
+- Generate grounded answer
+- Return answer with sources
+
+Output:
+
+{
+    "answer": "...",
+    "sources": [...]
+}
+
+---
+
+## Feature 3: Chat History
+
+Store:
+
+- User Question
+- AI Response
+- Timestamp
+
+Database:
+
+PostgreSQL
+
+Endpoint:
+
+GET /chat-history
+
+---
+
+## Feature 4: Document Listing
+
+Endpoint:
+
+GET /documents
+
+Returns:
+
+- Document Name
+- Upload Date
+- Document ID
+
+---
+
+# Technical Requirements
+
+Backend:
+- Python
+- FastAPI
+
+LLM:
+- OpenAI GPT-4o
+
+Embeddings:
+- OpenAI Embeddings
+
+Vector Database:
+- Qdrant
+
+Database:
+- PostgreSQL
+
+ORM:
+- SQLAlchemy
+
+Validation:
+- Pydantic
+
+PDF Processing:
+- PyPDF
+
+Environment Management:
+- python-dotenv
+
+---
+
+# Project Structure
+
+backend/
+
+├── app/
+
+│ ├── api/
+
+│ ├── services/
+
+│ ├── rag/
+
+│ ├── database/
+
+│ ├── models/
+
+│ ├── schemas/
+
+│ ├── utils/
+
+│ └── main.py
+
+├── requirements.txt
+
+├── .env.example
+
+├── README.md
+
+└── docker-compose.yml
+
+---
+
+# Architecture
+
+PDF Upload
+↓
+Text Extraction
+↓
+Chunking
+↓
+Embedding Generation
+↓
+Qdrant Storage
+
+Question
+↓
+Embedding
+↓
+Similarity Search
+↓
+Context Retrieval
+↓
+GPT-4o
+↓
+Answer + Sources
+
+---
+
+# Coding Requirements
+
+- Follow clean architecture principles
+- Use service layer pattern
+- Use dependency injection where appropriate
+- Proper error handling
+- Logging
+- Type hints
+- Modular code
+- Production-ready structure
+- Swagger documentation
+
+---
+
+# Deliverables
+
+1. Complete FastAPI backend
+2. PostgreSQL integration
+3. Qdrant integration
+4. OpenAI integration
+5. PDF upload pipeline
+6. RAG chat pipeline
+7. Chat history storage
+8. Docker setup
+9. README with setup instructions
+10. Swagger API documentation
+
+Important:
+Do NOT generate a frontend.
+Do NOT use Streamlit.
+Do NOT use Gradio.
+Focus entirely on backend AI engineering and production-ready architecture.
